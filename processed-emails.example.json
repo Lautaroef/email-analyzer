@@ -1,0 +1,50 @@
+{
+  "example_message_id_1": {
+    "subject": "Thank you for your application",
+    "from": "HR Team <hr@example-company.com>",
+    "date": "Mon, 1 Jan 2024 10:00:00 +0000",
+    "classification": {
+      "emailType": "JOB_ACKNOWLEDGMENT",
+      "requiresAction": false,
+      "shouldArchive": true,
+      "confidence": 0.95,
+      "reasoning": "This is a standard job application acknowledgment email that requires no action from the recipient.",
+      "actionRequired": null
+    },
+    "action": "REMOVED_INBOX_AND_MARKED_READ",
+    "retriesNeeded": 0,
+    "processedAt": "2024-01-01T10:30:00.000Z"
+  },
+  "example_message_id_2": {
+    "subject": "Interview Invitation - Software Engineer Position",
+    "from": "Recruiter <recruiter@tech-startup.com>",
+    "date": "Tue, 2 Jan 2024 14:00:00 +0000",
+    "classification": {
+      "emailType": "JOB_ACTION_REQUIRED",
+      "requiresAction": true,
+      "shouldArchive": false,
+      "confidence": 0.98,
+      "reasoning": "This email requests the recipient to schedule an interview, which requires action.",
+      "actionRequired": "Click the calendar link to schedule your interview or reply with your availability."
+    },
+    "action": "KEPT_IN_INBOX",
+    "retriesNeeded": 0,
+    "processedAt": "2024-01-02T14:15:00.000Z"
+  },
+  "example_message_id_3": {
+    "subject": "Your Daily News Digest",
+    "from": "Newsletter <news@daily-digest.com>",
+    "date": "Wed, 3 Jan 2024 06:00:00 +0000",
+    "classification": {
+      "emailType": "NEWS_NEWSLETTER",
+      "requiresAction": false,
+      "shouldArchive": true,
+      "confidence": 0.92,
+      "reasoning": "This is a regular newsletter that doesn't require any action.",
+      "actionRequired": null
+    },
+    "action": "REMOVED_INBOX_AND_MARKED_READ",
+    "retriesNeeded": 0,
+    "processedAt": "2024-01-03T08:00:00.000Z"
+  }
+}

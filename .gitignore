@@ -1,0 +1,10 @@
+node_modules/
+.env
+credentials.json
+token.json
+.DS_Store
+*.log
+processed-emails.json
+manual-review.json
+config.yaml
+config.json

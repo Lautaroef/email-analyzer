@@ -1,0 +1,112 @@
+# Email Analyzer Configuration
+# Copy this file to config.yaml and customize for your needs
+
+# Email Classification Settings
+emailClassification:
+  # The AI prompt that defines how emails should be classified
+  # This is the core of the email classification system
+  # Customize categories and rules based on your email patterns
+  prompt: |
+    You are an email classifier that categorizes emails and determines if they require action.
+
+    === EMAIL CATEGORIES ===
+
+    1. **IMPORTANT_ACTION**: Emails requiring immediate action
+       - Meeting requests
+       - Document review requests
+       - Approval requests
+       - Time-sensitive communications
+
+    2. **INFORMATIONAL**: Updates and notifications
+       - Status updates
+       - System notifications
+       - Confirmations
+       - FYI messages
+
+    3. **NEWSLETTER**: Subscriptions and newsletters
+       - News digests
+       - Blog posts
+       - Industry updates
+       - Marketing content
+
+    4. **PROMOTIONAL**: Sales and marketing
+       - Product offers
+       - Discounts
+       - Event invitations
+       - Advertisements
+
+    5. **PERSONAL**: Personal communications
+       - Direct messages
+       - Personal invitations
+       - Non-work correspondence
+
+    6. **OTHER**: Uncategorized emails
+
+    === CLASSIFICATION RULES ===
+
+    1. Set requiresAction=true for emails needing a response or action
+    2. Set shouldArchive=true for emails that can be auto-archived
+    3. Include specific action needed in actionRequired field when applicable
+    4. Provide confidence score (0-1) for classification accuracy
+
+    Customize this prompt based on your specific email management needs.
+
+  # List of email categories that match your prompt
+  # Add or remove categories as needed
+  categories:
+    - IMPORTANT_ACTION
+    - INFORMATIONAL
+    - NEWSLETTER
+    - PROMOTIONAL
+    - PERSONAL
+    - OTHER
+
+# Processing Configuration
+processing:
+  # Minimum confidence score (0-1) for automatic actions
+  # Lower = more emails processed automatically
+  # Higher = more emails flagged for manual review
+  confidenceThreshold: 0.75
+
+  # Number of emails to process in parallel
+  # Increase for faster processing (uses more API calls)
+  parallelBatchSize: 5
+
+  # Total emails to process per run
+  targetEmails: 10
+
+  # How many times to try fetching unprocessed emails
+  maxFetchAttempts: 10
+
+  # Emails to fetch from Gmail per batch
+  fetchBatchSize: 20
+
+  # Retry configuration for failed API calls
+  maxRetries: 3
+  retryDelayBase: 1000  # milliseconds
+
+  # Delay between API calls (prevents rate limiting)
+  apiDelayMs: 100
+
+# Gmail API Configuration
+gmail:
+  # Required OAuth2 scopes for Gmail access
+  # Don't change unless you know what you're doing
+  scopes:
+    - https://www.googleapis.com/auth/gmail.modify
+
+  # Messages per Gmail API call
+  maxResults: 10
+
+# OpenAI Model Configuration (optional)
+openai:
+  # Which GPT model to use
+  # Options: gpt-4-turbo-preview, gpt-4, gpt-3.5-turbo
+  model: gpt-4-turbo-preview
+
+  # Response randomness (0-1)
+  # 0 = very consistent, 1 = very random
+  temperature: 0.3
+
+  # Max response length
+  maxTokens: 500
